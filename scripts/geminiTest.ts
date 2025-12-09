@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { GEMINI_MODEL } from '@env';
 
 /**
  * Gemini 双语测试脚本
@@ -7,7 +8,8 @@ import axios from 'axios';
 async function run(language: 'zh-CN' | 'en-US') {
   const apiKey = process.env.GEMINI_API_KEY || '';
   const baseURL = 'https://generativelanguage.googleapis.com/v1beta/models';
-  const model = process.env.GEMINI_MODEL || 'gemini-pro';
+  // 使用 .env 中的模型或回退到 gemini-1.5-flash-latest
+  const model = GEMINI_MODEL || process.env.GEMINI_MODEL || 'gemini-1.5-flash-latest';
 
   const system = `You must output a valid JSON object with keys in English only. Values should be in the requested language.`;
   const payload = {
@@ -31,6 +33,8 @@ async function run(language: 'zh-CN' | 'en-US') {
     user_goals: 'career',
     language,
   };
+
+  console.log(`Using model: ${model}`);
 
   const res = await axios.post(
     `${baseURL}/${model}:generateContent`,
@@ -57,4 +61,3 @@ run('zh-CN').then(() => run('en-US')).catch(err => {
   console.error('Test failed:', err?.response?.data || err.message);
   process.exit(1);
 });
-

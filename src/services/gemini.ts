@@ -11,7 +11,7 @@ export class GeminiService {
   private apiKey: string;
   private baseURL = 'https://generativelanguage.googleapis.com/v1beta/models';
   private proxyURL = GEMINI_PROXY_URL || '';
-  private model = (GEMINI_MODEL || 'gemini-1.5-pro-latest');
+  private model = (GEMINI_MODEL || 'gemini-1.5-flash');
 
   /**
    * 调用Gemini生成内容（自动处理代理、直连与模型回退）
@@ -97,9 +97,9 @@ export class GeminiService {
     const body = {
       system_instruction: { role: 'system', parts: [{ text: SYSTEM_PROMPT }] },
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.7, topK: 40, topP: 0.95, maxOutputTokens: 2048 },
+      generationConfig: { temperature: 0.7, topK: 40, topP: 0.95, maxOutputTokens: 4096 },
     };
-    return this.callGemini([this.model, 'gemini-1.5-flash-latest'], body);
+    return this.callGemini([this.model, 'gemini-1.5-flash'], body);
   }
 
   /**
@@ -124,9 +124,9 @@ export class GeminiService {
     const body = {
       system_instruction: { role: 'system', parts: [{ text: SYSTEM_PROMPT }] },
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.8, topK: 40, topP: 0.95, maxOutputTokens: 1024 },
+      generationConfig: { temperature: 0.7, topK: 40, topP: 0.95, maxOutputTokens: 4096 },
     };
-    return this.callGemini([this.model, 'gemini-1.5-flash-latest'], body);
+    return this.callGemini([this.model, 'gemini-1.5-flash'], body);
   }
 
   /**
@@ -168,9 +168,9 @@ export class GeminiService {
 
     const body = {
       contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.7, topK: 40, topP: 0.95, maxOutputTokens: 2048 },
+      generationConfig: { temperature: 0.7, topK: 40, topP: 0.95, maxOutputTokens: 4096 },
     };
-    return this.callGemini([this.model, 'gemini-1.5-flash-latest'], body);
+    return this.callGemini([this.model, 'gemini-1.5-flash'], body);
   }
 
   /**
@@ -221,9 +221,9 @@ export class GeminiService {
     const body = {
       system_instruction: { role: 'system', parts: [{ text: SYSTEM_PROMPT }] },
       contents: [{ role: 'user', parts: [{ text: JSON.stringify(userPayload) }] }],
-      generationConfig: { temperature: 0.7, topK: 40, topP: 0.95, maxOutputTokens: 2048, responseMimeType: 'application/json' },
+      generationConfig: { temperature: 0.7, topK: 40, topP: 0.95, maxOutputTokens: 4096, responseMimeType: 'application/json' },
     };
-    const jsonText = await this.callGemini([this.model, 'gemini-1.5-flash-latest'], body);
+    const jsonText = await this.callGemini([this.model, 'gemini-1.5-flash'], body);
     try { return JSON.parse(jsonText) as LifeCodeAnalysisResponse; } catch { throw new Error('无法解析结构化分析内容'); }
   }
 
