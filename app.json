@@ -1,4 +1,45 @@
 {
-  "name": "AIMingCalculator",
-  "displayName": "AIMingCalculator"
+  "name": "sun999",
+  "displayName": "sun999",
+  "description": "基于传统八字命理学的智能分析应用",
+  "version": "1.0.0",
+  "orientation": "portrait",
+  "icon": "./assets/icon.png",
+  "userInterfaceStyle": "light",
+  "splash": {
+    "image": "./assets/splash.png",
+    "resizeMode": "contain",
+    "backgroundColor": "#8B5CF6"
+  },
+  "assetBundlePatterns": [
+    "**/*"
+  ],
+  "ios": {
+    "supportsTablet": false,
+    "bundleIdentifier": "com.aimingcalculator.app",
+    "buildNumber": "1.0.0",
+    "infoPlist": {
+      "NSCameraUsageDescription": "此应用需要访问相机以提供更好的用户体验",
+      "NSPhotoLibraryUsageDescription": "此应用需要访问相册以保存和分享命理分析报告",
+      "NSLocationWhenInUseUsageDescription": "此应用需要访问位置信息以提供更准确的命理分析"
+    }
+  },
+  "android": {
+    "adaptiveIcon": {
+      "foregroundImage": "./assets/adaptive-icon.png",
+      "backgroundColor": "#8B5CF6"
+    },
+    "package": "com.aimingcalculator.app",
+    "versionCode": 1,
+    "permissions": [
+      "CAMERA",
+      "READ_EXTERNAL_STORAGE",
+      "WRITE_EXTERNAL_STORAGE",
+      "ACCESS_FINE_LOCATION"
+    ]
+  },
+  "plugins": [
+    "expo-localization"
+  ],
+  "scheme": "aimingcalculator"
 }

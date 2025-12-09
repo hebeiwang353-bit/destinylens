@@ -24,7 +24,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     window = UIWindow(frame: UIScreen.main.bounds)
 
     factory.startReactNative(
-      withModuleName: "AIMingCalculator",
+      withModuleName: "sun999",
       in: window,
       launchOptions: launchOptions
     )
